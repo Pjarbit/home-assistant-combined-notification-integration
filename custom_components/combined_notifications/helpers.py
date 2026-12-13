@@ -1,4 +1,5 @@
 """Shared helpers."""
+# Integration version: 8.12.7
 from __future__ import annotations
 
 import logging
