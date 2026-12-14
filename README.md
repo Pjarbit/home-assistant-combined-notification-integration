@@ -1,5 +1,9 @@
 # Combined Notifications for Home Assistant — v8.x.x
 
+# THIS IS THE LAST FIX FOR COMBINED NOTIFICATIONS. PLEASE MIGRATE YOUR INTEGRATION TO ADVANCED GROUP SENSOR MOVING FORWARD.
+
+Combined Notifications will not get any more updates. All new work goes into [Advanced Group Sensor](https://github.com/Pjarbit/ha-advanced-group-sensor). Moving takes a few minutes and keeps your sensor names. See [Moving to Advanced Group Sensor](#️-moving-to-advanced-group-sensor) for the steps.
+
 ![Combined Notifications](media/logonew.png)
 
 [![Demo](media/demo.gif)](media/demo.gif)

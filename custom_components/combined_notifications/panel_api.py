@@ -1,5 +1,5 @@
 """REST API endpoints for Combined Notifications panel."""
-# Integration version: 8.12.6
+# Integration version: 8.12.7
 from __future__ import annotations
 
 import hmac
@@ -12,6 +12,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.components.http import HomeAssistantView
 
 from .const import DOMAIN, RELEVANT_DOMAINS, CONF_COMPAT_MODE_KEY
+from .helpers import safe_attributes
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -155,7 +156,7 @@ class CombinedNotificationsStatesView(HomeAssistantView):
         states = {
             state.entity_id: {
                 "state": state.state,
-                "attributes": dict(state.attributes),
+                "attributes": safe_attributes(state.entity_id, state.attributes),
                 "friendly_name": state.attributes.get("friendly_name", state.entity_id),
             }
             for state in hass.states.async_all()

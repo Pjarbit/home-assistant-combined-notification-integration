@@ -1,5 +1,5 @@
 """Combined Notifications integration."""
-# Integration version: 8.12.6
+# Integration version: 8.12.7
 import logging
 import os
 import time
@@ -9,6 +9,7 @@ from homeassistant.components import frontend, websocket_api
 from homeassistant.components.http import StaticPathConfig
 import voluptuous as vol
 from .const import DOMAIN, COLOR_MAP, RELEVANT_DOMAINS
+from .helpers import safe_attributes
 from .panel_api import async_register_views
 
 _LOGGER = logging.getLogger(__name__)
@@ -202,7 +203,7 @@ async def websocket_get_states(hass, connection, msg):
     states = {
         state.entity_id: {
             "state": state.state,
-            "attributes": dict(state.attributes),
+            "attributes": safe_attributes(state.entity_id, state.attributes),
             "friendly_name": state.attributes.get("friendly_name", state.entity_id),
         }
         for state in hass.states.async_all()
